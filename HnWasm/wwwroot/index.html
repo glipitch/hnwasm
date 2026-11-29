@@ -2,13 +2,7 @@
 <html lang="en">
 <head>
     <style>
-        html {
-            visibility: hidden;
-            opacity: 0;
-            display: none;
-        }
-
-        html.unloading #blazor-error-ui {
+html.unloading #blazor-error-ui {
             display: none !important;
         }
     </style>
@@ -25,7 +19,8 @@
     <link href="HnWasm.styles.css" rel="stylesheet" />
     <script>
         setThemeData = value => document.documentElement.dataset.theme = value;
-        setThemeData(localStorage.getItem("theme") == "light" ? "light" : "dark");
+        try { setThemeData(localStorage.getItem("theme") == "light" ? "light" : "dark"); }
+        catch { setThemeData("dark"); }
         addEventListener("beforeunload", () => document.documentElement.classList.add("unloading"));
         addEventListener("pagehide", () => document.documentElement.classList.add("unloading"));
     </script>
@@ -47,7 +42,12 @@
 </head>
 <body>
     <div id="app">
-        <span style="display: block; color: var(--primary-text-color);">Loading...</span>
+        <main class="initial-description">
+            <h1>HN Wasm</h1>
+            <p>A compact Hacker News reader. Browse stories and discussions, choose a theme, and swipe between stories on mobile.</p>
+            <p role="status">Loading the reader…</p>
+            <noscript><p>Enable JavaScript to open the reader, or <a href="https://news.ycombinator.com/">read Hacker News</a>.</p></noscript>
+        </main>
     </div>
     <div id="blazor-error-ui">
         An unhandled error has occurred.
