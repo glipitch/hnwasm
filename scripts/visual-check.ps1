@@ -84,6 +84,21 @@ try {
     Send-Cdp "Runtime.enable" | Out-Null
     Send-Cdp "Emulation.setDeviceMetricsOverride" @{ width = 375; height = 812; deviceScaleFactor = 1; mobile = $true } | Out-Null
 
+    # Hold Blazor back so even a brief flash of startup text is detectable.
+    Send-Cdp "Network.enable" | Out-Null
+    Send-Cdp "Network.setBlockedURLs" @{ urls = @("*blazor.webassembly*.js*") } | Out-Null
+    Send-Cdp "Page.navigate" @{ url = "$BaseUrl/" } | Out-Null
+    $startup = "document.readyState === 'complete' && document.querySelector('#app') && !window.Blazor"
+    $deadline = (Get-Date).AddSeconds(30)
+    do {
+        Start-Sleep -Milliseconds 100
+        $ready = (Send-Cdp "Runtime.evaluate" @{ expression = $startup; returnByValue = $true }).result.result.value
+    } until ($ready -or (Get-Date) -gt $deadline)
+    if (!$ready) { throw "Could not inspect the page before Blazor started." }
+    $visible = (Send-Cdp "Runtime.evaluate" @{ expression = "document.body.innerText.trim()"; returnByValue = $true }).result.result.value
+    if ($visible -ne "") { throw "Unexpected text before the reader starts: $visible" }
+    Send-Cdp "Network.setBlockedURLs" @{ urls = @() } | Out-Null
+
     $checks = @(
         @{ Name = "index"; Url = "$BaseUrl/"; Ready = "document.querySelectorAll('.outer .info').length >= 10" },
         @{ Name = "page-2"; Url = "$BaseUrl/2"; Ready = "document.querySelectorAll('.outer .info').length >= 10" },
