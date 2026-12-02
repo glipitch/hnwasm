@@ -42,12 +42,13 @@ html.unloading #blazor-error-ui {
 </head>
 <body>
     <div id="app">
-        <main class="initial-description">
-            <h1>HN Wasm</h1>
-            <p>A compact Hacker News reader. Browse stories and discussions, choose a theme, and swipe between stories on mobile.</p>
-            <p role="status">Loading the reader…</p>
-            <noscript><p>Enable JavaScript to open the reader, or <a href="https://news.ycombinator.com/">read Hacker News</a>.</p></noscript>
-        </main>
+        <noscript>
+            <main class="initial-description">
+                <h1>HN Wasm</h1>
+                <p>A compact Hacker News reader. Browse stories and discussions, choose a theme, and swipe between stories on mobile.</p>
+                <p>Enable JavaScript to open the reader, or <a href="https://news.ycombinator.com/">read Hacker News</a>.</p>
+            </main>
+        </noscript>
     </div>
     <div id="blazor-error-ui">
         An unhandled error has occurred.
