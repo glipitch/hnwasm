@@ -19,6 +19,10 @@ jobs:
       run: dotnet publish HnWasm/HnWasm.csproj -c Release -o release --nologo
     - name: Change base href in index.html
       run: sed -i 's/<base href="\/" \/>/<base href="\/hnwasm\/" \/>/g' release/wwwroot/index.html
+    - name: Verify initial story rendering
+      run: node --test scripts/search-snapshot.test.mjs
+    - name: Render public stories into the initial HTML
+      run: node scripts/search-snapshot.mjs release/wwwroot/index.html
     - name: Copy index.html to 404.html
       run: cp release/wwwroot/index.html release/wwwroot/404.html
     - name: Add .nojekyll file

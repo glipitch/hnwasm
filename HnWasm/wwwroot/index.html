@@ -16,6 +16,7 @@ html.unloading #blazor-error-ui {
     <title>HN Wasm | Hacker News reader</title>
     <base href="/" />
     <link href="app.css" rel="stylesheet" />
+    <link href="initial-stories.css" rel="stylesheet" />
     <link href="HnWasm.styles.css" rel="stylesheet" />
     <script>
         setThemeData = value => document.documentElement.dataset.theme = value;
@@ -42,6 +43,7 @@ html.unloading #blazor-error-ui {
 </head>
 <body>
     <div id="app">
+        <!-- search-snapshot:start -->
         <noscript>
             <main class="initial-description">
                 <h1>HN Wasm</h1>
@@ -49,6 +51,7 @@ html.unloading #blazor-error-ui {
                 <p>Enable JavaScript to open the reader, or <a href="https://news.ycombinator.com/">read Hacker News</a>.</p>
             </main>
         </noscript>
+        <!-- search-snapshot:end -->
     </div>
     <div id="blazor-error-ui">
         An unhandled error has occurred.
