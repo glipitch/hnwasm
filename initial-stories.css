@@ -1,0 +1,6 @@
+.initial-stories { display: grid; grid-template-columns: auto minmax(0, 1fr); gap: var(--medium-gap); padding: var(--large-gap); }
+.initial-stories h2 { font-size: var(--large-text); margin: 0; font-weight: normal; }
+.initial-stories a { color: var(--primary-text-color); text-decoration: none; }
+.initial-stories .initial-comments { color: var(--secondary-text-color); font-size: var(--small-text); }
+.initial-stories .initial-comments:hover { text-decoration: underline; }
+.initial-ordinal { color: var(--secondary-text-color); text-align: right; }
